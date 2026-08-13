@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沐辰服饰2026秋冬新品</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  .page-header {
+    background: #fff;
+    border-bottom: 1px solid #e8e8e8;
+    padding: 18px 0;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .page-header h1 { font-size: 22px; font-weight: 600; color: #1a1a1a; }
+  .page-header .company-info { font-size: 12px; color: #888; line-height: 1.8; }
+  .page-header .company-info a { color: #666; text-decoration: none; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+
+  .product-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    display: flex;
+    overflow: hidden;
+    margin-bottom: 28px;
+    transition: box-shadow .2s;
+  }
+  .product-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.1); }
+
+  .card-gallery { flex: 0 0 440px; position: relative; background: #fafafa; display: flex; }
+  .carousel-wrap { position: relative; width: 100%; overflow: hidden; display: flex; }
+  .carousel-track {
+    display: flex; flex: 1; min-width: 0; overflow-x: auto;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; cursor: grab;
+  }
+  .carousel-track:active { cursor: grabbing; }
+  .carousel-track::-webkit-scrollbar { display: none; }
+  .carousel-slide {
+    flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always;
+    height: 100%; position: relative; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; background: #fafafa; cursor: zoom-in;
+  }
+  .carousel-slide .slide-img {
+    flex: 1; min-height: 0; width: 100%; object-fit: contain; display: block;
+    -webkit-user-drag: none; user-select: none; pointer-events: none;
+  }
+  .carousel-slide .slide-label {
+    position: absolute; top: 8px; left: 8px; margin: 0; padding: 2px 10px;
+    font-size: 15px; font-weight: 600; color: #fff;
+    background: rgba(0,0,0,.55); border-radius: 4px;
+  }
+
+  .carousel-dots {
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px; z-index: 2;
+  }
+  .carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(0,0,0,.2); transition: background .2s; }
+  .carousel-dot.active { background: rgba(0,0,0,.7); }
+
+  .carousel-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(255,255,255,.85); border: none; cursor: pointer;
+    font-size: 16px; display: flex; align-items: center; justify-content: center;
+    z-index: 2; box-shadow: 0 2px 6px rgba(0,0,0,.12);
+    opacity: 0; transition: opacity .2s;
+  }
+  .product-card:hover .carousel-arrow { opacity: 1; }
+  .carousel-arrow:hover { background: #fff; }
+  .carousel-arrow.prev { left: 8px; }
+  .carousel-arrow.next { right: 8px; }
+
+  .lightbox {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0,0,0,.92); display: flex;
+    align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .lightbox.open { opacity: 1; pointer-events: auto; }
+  .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 8px; }
+  .lightbox .lb-btn {
+    position: absolute; width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,.15); color: #fff; border: none;
+    font-size: 20px; cursor: pointer; display: flex; align-items: center;
+    justify-content: center; z-index: 2; transition: background .2s;
+  }
+  .lightbox .lb-btn:hover { background: rgba(255,255,255,.3); }
+  .lightbox .lb-close { top: 18px; right: 18px; }
+  .lightbox .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+  .lightbox .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+
+  .card-detail { flex: 1; padding: 24px 28px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card-header { display: flex; justify-content: space-between; align-items: center; }
+  .style-badge {
+    display: inline-block; background: #1a1a1a; color: #fff;
+    font-size: 14px; font-weight: 600; padding: 4px 14px; border-radius: 20px;
+  }
+  .launch-date { font-size: 13px; color: #999; }
+  .fabric-info { font-size: 13px; color: #666; }
+  .price-section-title { font-size: 13px; font-weight: 600; color: #333; margin-bottom: 4px; }
+  .price-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .price-card { border: 1px solid #eee; border-radius: 8px; padding: 6px 8px; text-align: center; }
+  .price-card-label { font-size: 10px; color: #999; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .price-card-value { font-size: 17px; font-weight: 700; color: #1a1a1a; line-height: 1.2; }
+  .price-card-value .currency { font-size: 11px; font-weight: 400; }
+
+  .size-table-wrap { overflow-x: auto; }
+  .size-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 400px; }
+  .size-table th, .size-table td { border: 1px solid #eee; padding: 8px 12px; text-align: center; white-space: nowrap; }
+  .size-table th { background: #f7f8fa; font-weight: 600; color: #555; }
+  .size-table tr:hover td { background: #fafbfc; }
+  .size-table .param-label { font-weight: 600; background: #f7f8fa; }
+
+  .loading, .no-data { text-align: center; padding: 60px 20px; color: #999; font-size: 15px; }
+  .loading::before {
+    content: ""; display: block; width: 36px; height: 36px;
+    border: 3px solid #e8e8e8; border-top-color: #999; border-radius: 50%;
+    margin: 0 auto 16px; animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .scroll-sentinel { height: 1px; width: 100%; }
+  .loading-more { text-align: center; padding: 20px; color: #bbb; font-size: 13px; }
+  .loading-more::before {
+    content: ""; display: inline-block; width: 18px; height: 18px;
+    border: 2px solid #e0e0e0; border-top-color: #999; border-radius: 50%;
+    margin-right: 8px; vertical-align: middle; animation: spin .8s linear infinite;
+  }
+
+  .err-title { font-size: 16px; margin-bottom: 12px; font-weight: 700; }
+  .err-hint { margin-top: 12px; }
+  .err-code { background: #f0f0f0; padding: 2px 8px; border-radius: 4px; font-size: 13px; }
+
+  @media (max-width: 860px) {
+    .page-header { position: static; }
+    .product-card { flex-direction: column; }
+    .card-gallery { flex: none; width: 100%; display: block; }
+    .carousel-wrap { display: block; }
+    .carousel-track { flex: none; width: 100%; }
+    .carousel-slide { aspect-ratio: 27 / 32; height: auto; }
+    .card-detail { padding: 16px 14px; gap: 10px; }
+    .price-card-value { font-size: 15px; }
+    .carousel-arrow { display: none; }
+    .size-table-wrap { overflow-x: visible; }
+    .size-table { min-width: 0; font-size: 11px; }
+    .size-table th, .size-table td { padding: 6px 3px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>江阴市沐辰服饰科技有限公司</h1>
+  <div class="company-info">
+    <div>地址：江苏省无锡市江阴市华士镇华西十村赵巷路90-1号</div>
+    <div>联系人：赵志鹏 <a href="tel:15908161670">15908161670</a>(微信同号)</div>
+  </div>
+</div>
+
+<div class="container" id="app">
+  <div class="loading">正在加载数据...</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var APP = document.getElementById('app');
+  var BATCH_SIZE = 5;
+  var allProducts = [], renderedCount = 0, sizeDataCache = {};
+  var scrollSentinel = null, loadingMoreEl = null, isLoadingBatch = false;
+
+  var IMAGE_INVENTORY = {
+    "1823":  ["咖.jpg", "背面.jpg", "黑.jpg"],
+    "1901":  ["栗.jpg", "灰.jpg", "背面.jpg"],
+    "19133": ["背面.jpg", "黑.jpg"],
+    "19251": ["背面.jpg", "黑.jpg"],
+    "2003-2":["咖.jpg", "杏.jpg", "湖蓝.jpg", "灰.jpg", "背面.jpg"],
+    "2402":  ["灰.jpg", "背面.jpg"],
+    "24087": ["橄榄绿.jpg", "背面.jpg"],
+    "24093": ["背面.jpg", "黑.jpg"],
+    "24110": ["棕.jpg", "灰.jpg", "背面.jpg"],
+    "25083": ["棕.jpg", "灰.jpg", "背面.jpg", "蓝.jpg"],
+    "25085": ["棕.jpg", "背面.jpg", "黑.jpg"],
+    "307":   ["咖.jpg", "棕.jpg", "灰.jpg", "背面.jpg"],
+    "338":   ["灰.jpg", "背面.jpg", "藏蓝.jpg", "黑.jpg"],
+    "8065":  ["棕.jpg", "背面.jpg", "黑.jpg"],
+    "8405":  ["背面.jpg", "黑.jpg"],
+    "8406":  ["咖.jpg", "橄榄绿.jpg", "灰.jpg", "灰白.jpg", "背面.jpg", "黑.jpg"],
+    "8407":  ["咖.jpg", "背面.jpg"],
+    "8407-2":["巧克力.jpg", "石墨灰.jpg", "背面.jpg"],
+    "8410":  ["棕.jpg", "灰.jpg", "背面.jpg"],
+    "92003": ["背面.jpg", "黑.jpg"],
+    "92005": ["背面.jpg", "黑格.jpg"],
+    "92008": ["背面.jpg", "黑格.jpg"],
+    "92019": ["背面.jpg", "黑格.jpg"],
+    "92581": ["灰格.jpg", "背面.jpg"]
+  };
+
+  function parseCSV(text) {
+    var rows = [], lines = text.split(/\r?\n/);
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].trim();
+      if (!line) continue;
+      var row = [], inQuote = false, cell = '';
+      for (var j = 0; j < line.length; j++) {
+        var ch = line[j];
+        if (inQuote) {
+          if (ch === '"') { if (line[j + 1] === '"') { cell += '"'; j++; } else { inQuote = false; } }
+          else { cell += ch; }
+        } else {
+          if (ch === '"') inQuote = true;
+          else if (ch === ',') { row.push(cell.trim()); cell = ''; }
+          else cell += ch;
+        }
+      }
+      row.push(cell.trim());
+      rows.push(row);
+    }
+    return rows;
+  }
+
+  function parsePriceCSV(text) {
+    var rows = parseCSV(text), items = [];
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i], d = r[0];
+      if (!d || !/^\d{4}\/\d{1,2}\/\d{1,2}$/.test(d) || !r[1]) continue;
+      var p = d.split('/');
+      items.push({
+        date: p[0] + '-' + ('0' + p[1]).slice(-2) + '-' + ('0' + p[2]).slice(-2),
+        styleNo: r[1],
+        orderNoTax: +r[2] || 0, orderVAT1: +r[3] || 0, orderVAT13: +r[4] || 0,
+        dropNoTax: +r[5] || 0, dropVAT1: +r[6] || 0, dropVAT13: +r[7] || 0,
+        fabric: r[8] || ''
+      });
+    }
+    return items;
+  }
+
+  function parseSizeCSV(text) {
+    var rows = parseCSV(text), sizes = {}, cur = null;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i], f = r[0];
+      if (f === '款号' && r[1]) { cur = { headers: [], rows: {} }; sizes[r[1]] = cur; }
+      else if (f === '号型' && cur) cur.headers = r.slice(1).filter(Boolean);
+      else if (f && cur) cur.rows[f] = r.slice(1).filter(Boolean);
+      else if (!f) cur = null;
+    }
+    return sizes;
+  }
+
+  function buildImageList(files) {
+    var fronts = [], back = null;
+    for (var i = 0; i < files.length; i++) {
+      if (files[i].indexOf('背面') !== -1) back = files[i]; else fronts.push(files[i]);
+    }
+    if (back) fronts.push(back);
+    return fronts;
+  }
+
+  function renderCard(product, sizeData, imageFiles) {
+    var card = document.createElement('div');
+    card.className = 'product-card';
+    var images = buildImageList(imageFiles);
+
+    var gallery = document.createElement('div');
+    gallery.className = 'card-gallery';
+    var wrap = document.createElement('div');
+    wrap.className = 'carousel-wrap';
+    var track = document.createElement('div');
+    track.className = 'carousel-track';
+
+    for (var i = 0; i < images.length; i++) {
+      var slide = document.createElement('div');
+      slide.className = 'carousel-slide';
+      var img = document.createElement('img');
+      img.className = 'slide-img';
+      img.dataset.src = 'images/' + product.styleNo + '/' + images[i];
+      img.alt = product.styleNo + ' - ' + images[i];
+      img.loading = 'lazy';
+      img.onerror = function () { this.style.display = 'none'; };
+      slide.appendChild(img);
+      var label = document.createElement('div');
+      label.className = 'slide-label';
+      label.textContent = images[i].replace(/\.\w+$/, '');
+      slide.appendChild(label);
+      slide.addEventListener('click', (function (idx) {
+        return function () {
+          if (draggedRecently) return;
+          openLightbox(images, idx, 'images/' + product.styleNo + '/');
+        };
+      })(i));
+      track.appendChild(slide);
+    }
+    wrap.appendChild(track);
+
+    if (images.length > 1) {
+      var prevBtn = document.createElement('button');
+      prevBtn.className = 'carousel-arrow prev';
+      prevBtn.innerHTML = '&#9664;';
+      prevBtn.addEventListener('click', function () { track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' }); });
+      wrap.appendChild(prevBtn);
+      var nextBtn = document.createElement('button');
+      nextBtn.className = 'carousel-arrow next';
+      nextBtn.innerHTML = '&#9654;';
+      nextBtn.addEventListener('click', function () { track.scrollBy({ left: track.clientWidth, behavior: 'smooth' }); });
+      wrap.appendChild(nextBtn);
+    }
+
+    var dots = document.createElement('div');
+    dots.className = 'carousel-dots';
+    if (images.length > 1) {
+      for (var d = 0; d < images.length; d++) {
+        var dot = document.createElement('div');
+        dot.className = 'carousel-dot' + (d === 0 ? ' active' : '');
+        dot.setAttribute('data-idx', d);
+        dots.appendChild(dot);
+      }
+    }
+    wrap.appendChild(dots);
+
+    var snapTimer = null;
+    track.addEventListener('scroll', function () {
+      var idx = Math.round(track.scrollLeft / track.clientWidth);
+      var allDots = dots.querySelectorAll('.carousel-dot');
+      for (var k = 0; k < allDots.length; k++) allDots[k].classList.toggle('active', k === idx);
+      clearTimeout(snapTimer);
+      snapTimer = setTimeout(function () {
+        track.scrollTo({ left: Math.round(track.scrollLeft / track.clientWidth) * track.clientWidth, behavior: 'smooth' });
+      }, 150);
+    });
+
+    var dragging = false, draggedRecently = false, startX = 0, startLeft = 0;
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      dragging = true; draggedRecently = false; startX = e.clientX; startLeft = track.scrollLeft;
+      track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      if (Math.abs(e.clientX - startX) > 5) draggedRecently = true;
+      track.scrollLeft = startLeft - (e.clientX - startX);
+    });
+    track.addEventListener('pointerup', function () { dragging = false; setTimeout(function () { draggedRecently = false; }, 100); });
+    track.addEventListener('pointerleave', function () { dragging = false; });
+
+    gallery.appendChild(wrap);
+    card.appendChild(gallery);
+
+    var detail = document.createElement('div');
+    detail.className = 'card-detail';
+
+    var hdr = document.createElement('div');
+    hdr.className = 'card-header';
+    var badge = document.createElement('span');
+    badge.className = 'style-badge';
+    badge.textContent = '款号：' + product.styleNo;
+    var dateSpan = document.createElement('span');
+    dateSpan.className = 'launch-date';
+    dateSpan.textContent = '上架日期：' + product.date;
+    hdr.appendChild(badge);
+    hdr.appendChild(dateSpan);
+    detail.appendChild(hdr);
+
+    if (product.fabric) {
+      var fabric = document.createElement('div');
+      fabric.className = 'fabric-info';
+      fabric.textContent = '面料成分：' + product.fabric;
+      detail.appendChild(fabric);
+    }
+
+    var orderTitle = document.createElement('div');
+    orderTitle.className = 'price-section-title';
+    orderTitle.textContent = '下单价';
+    detail.appendChild(orderTitle);
+    detail.appendChild(buildPriceCards([
+      { label: '未含税', value: product.orderNoTax },
+      { label: '含1%增值税', value: product.orderVAT1 },
+      { label: '含13%增值税', value: product.orderVAT13 }
+    ]));
+
+    var dropTitle = document.createElement('div');
+    dropTitle.className = 'price-section-title';
+    dropTitle.textContent = '代发价';
+    detail.appendChild(dropTitle);
+    detail.appendChild(buildPriceCards([
+      { label: '未含税', value: product.dropNoTax },
+      { label: '含1%增值税', value: product.dropVAT1 },
+      { label: '含13%增值税', value: product.dropVAT13 }
+    ]));
+
+    if (sizeData && sizeData.rows) {
+      var sizeTitle = document.createElement('div');
+      sizeTitle.className = 'price-section-title';
+      sizeTitle.textContent = '尺码参数';
+      detail.appendChild(sizeTitle);
+      detail.appendChild(buildSizeTable(sizeData));
+    }
+
+    card.appendChild(detail);
+    return card;
+  }
+
+  function buildPriceCards(items) {
+    var wrap = document.createElement('div');
+    wrap.className = 'price-cards';
+    for (var i = 0; i < items.length; i++) {
+      var c = document.createElement('div');
+      c.className = 'price-card';
+      var lbl = document.createElement('div');
+      lbl.className = 'price-card-label';
+      lbl.textContent = items[i].label;
+      var val = document.createElement('div');
+      val.className = 'price-card-value';
+      var cur = document.createElement('span');
+      cur.className = 'currency';
+      cur.textContent = '¥';
+      val.appendChild(cur);
+      val.appendChild(document.createTextNode(Math.round(items[i].value)));
+      c.appendChild(lbl);
+      c.appendChild(val);
+      wrap.appendChild(c);
+    }
+    return wrap;
+  }
+
+  function buildSizeTable(sizeData) {
+    var wrap = document.createElement('div');
+    wrap.className = 'size-table-wrap';
+    var table = document.createElement('table');
+    table.className = 'size-table';
+    var thead = document.createElement('thead');
+    var tbody = document.createElement('tbody');
+
+    var htr = document.createElement('tr');
+    var th0 = document.createElement('th');
+    th0.textContent = '参数';
+    htr.appendChild(th0);
+    for (var h = 0; h < sizeData.headers.length; h++) {
+      var th = document.createElement('th');
+      th.textContent = sizeData.headers[h];
+      htr.appendChild(th);
+    }
+    thead.appendChild(htr);
+
+    var paramOrder = ['号型', '衣长', '肩宽', '胸围', '袖长', '袖口'];
+    for (var p = 0; p < paramOrder.length; p++) {
+      var values = sizeData.rows[paramOrder[p]];
+      if (!values) continue;
+      var tr = document.createElement('tr');
+      var tdLabel = document.createElement('td');
+      tdLabel.className = 'param-label';
+      tdLabel.textContent = paramOrder[p];
+      tr.appendChild(tdLabel);
+      for (var v = 0; v < values.length; v++) {
+        var td = document.createElement('td');
+        td.textContent = values[v];
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+
+    table.appendChild(thead);
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    return wrap;
+  }
+
+  var lightbox = document.createElement('div');
+  lightbox.className = 'lightbox';
+  lightbox.innerHTML =
+    '<button class="lb-btn lb-close" title="关闭 (Esc)">&#10005;</button>' +
+    '<button class="lb-btn lb-prev" title="上一张 (←)">&#10094;</button>' +
+    '<img alt="放大预览">' +
+    '<button class="lb-btn lb-next" title="下一张 (→)">&#10095;</button>';
+  document.body.appendChild(lightbox);
+
+  var lbImg = lightbox.querySelector('img');
+  var lbImages = [], lbIndex = 0, lbDir = 'images/';
+
+  function showLightbox() { if (lbImages.length) lbImg.src = lbDir + lbImages[lbIndex]; }
+  function openLightbox(images, idx, dir) { lbImages = images; lbIndex = idx; if (dir) lbDir = dir; showLightbox(); lightbox.classList.add('open'); }
+  function closeLightbox() { lightbox.classList.remove('open'); }
+  function lbPrev() { if (lbImages.length > 1) { lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length; showLightbox(); } }
+  function lbNext() { if (lbImages.length > 1) { lbIndex = (lbIndex + 1) % lbImages.length; showLightbox(); } }
+
+  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+  lightbox.querySelector('.lb-close').addEventListener('click', closeLightbox);
+  lightbox.querySelector('.lb-prev').addEventListener('click', function (e) { e.stopPropagation(); lbPrev(); });
+  lightbox.querySelector('.lb-next').addEventListener('click', function (e) { e.stopPropagation(); lbNext(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft') lbPrev();
+    else if (e.key === 'ArrowRight') lbNext();
+  });
+
+  var imgObserver = null;
+  if ('IntersectionObserver' in window) {
+    imgObserver = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          var el = entries[i].target;
+          if (el.dataset.src) { el.src = el.dataset.src; el.removeAttribute('data-src'); }
+          imgObserver.unobserve(el);
+        }
+      }
+    }, { rootMargin: '200px' });
+  }
+
+  function observeImages(container) {
+    var imgs = container.querySelectorAll('img[data-src]');
+    for (var i = 0; i < imgs.length; i++) {
+      if (imgObserver) imgObserver.observe(imgs[i]);
+      else { imgs[i].src = imgs[i].dataset.src; imgs[i].removeAttribute('data-src'); }
+    }
+  }
+
+  function renderBatch() {
+    if (renderedCount >= allProducts.length) return false;
+    var end = Math.min(renderedCount + BATCH_SIZE, allProducts.length);
+    var fragment = document.createDocumentFragment();
+    for (var i = renderedCount; i < end; i++) {
+      fragment.appendChild(renderCard(allProducts[i], sizeDataCache[allProducts[i].styleNo] || null, IMAGE_INVENTORY[allProducts[i].styleNo]));
+    }
+    APP.insertBefore(fragment, scrollSentinel);
+    renderedCount = end;
+
+    var batchStart = renderedCount - BATCH_SIZE;
+    for (var j = batchStart; j < renderedCount; j++) {
+      var cardEl = APP.children[j];
+      if (cardEl) observeImages(cardEl);
+    }
+
+    syncGalleryHeights();
+    if (renderedCount >= allProducts.length) {
+      scrollSentinel.style.display = 'none';
+      if (loadingMoreEl) loadingMoreEl.style.display = 'none';
+    }
+    return renderedCount < allProducts.length;
+  }
+
+  var scrollObserver = null;
+  if ('IntersectionObserver' in window) {
+    scrollObserver = new IntersectionObserver(function (entries) {
+      if (isLoadingBatch || !entries[0].isIntersecting) return;
+      isLoadingBatch = true;
+      if (loadingMoreEl) loadingMoreEl.style.display = '';
+      setTimeout(function () {
+        renderBatch();
+        isLoadingBatch = false;
+        if (renderedCount >= allProducts.length && loadingMoreEl) loadingMoreEl.style.display = 'none';
+      }, 100);
+    }, { rootMargin: '600px' });
+  }
+
+  function syncGalleryHeights() {
+    if (window.innerWidth <= 860) return;
+    var cards = document.querySelectorAll('.product-card');
+    for (var i = 0; i < cards.length; i++) {
+      var gallery = cards[i].querySelector('.card-gallery');
+      var sizeTable = cards[i].querySelector('.size-table');
+      if (!gallery || !sizeTable) continue;
+      gallery.style.height = (sizeTable.getBoundingClientRect().bottom - cards[i].getBoundingClientRect().top) + 'px';
+    }
+  }
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(syncGalleryHeights, 150); });
+
+  if (location.protocol === 'file:') {
+    APP.innerHTML = '<div class="no-data">'
+      + '<div class="err-title">请通过 HTTP 服务访问此页面</div>'
+      + '<p>浏览器安全策略禁止本地文件 (file://) 读取数据。</p>'
+      + '<p class="err-hint">1. 项目根目录运行 <code class="err-code">python -m http.server 8000</code></p>'
+      + '<p>2. 电脑访问 <code class="err-code">http://localhost:8000</code>'
+      + '，手机访问 <code class="err-code">http://192.168.x.x:8000</code></p>'
+      + '</div>';
+    return;
+  }
+
+  Promise.all([
+    fetch('data/price.csv').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }),
+    fetch('data/size.csv').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+  ]).then(function (results) {
+    var priceData = parsePriceCSV(results[0]);
+    sizeDataCache = parseSizeCSV(results[1]);
+    APP.innerHTML = '';
+
+    if (priceData.length === 0) { APP.innerHTML = '<div class="no-data">暂无商品数据</div>'; return; }
+
+    for (var i = 0; i < priceData.length; i++) {
+      var p = priceData[i];
+      if (IMAGE_INVENTORY[p.styleNo] && IMAGE_INVENTORY[p.styleNo].length > 0) allProducts.push(p);
+    }
+
+    if (allProducts.length === 0) { APP.innerHTML = '<div class="no-data">未找到匹配图片的商品</div>'; return; }
+
+    loadingMoreEl = document.createElement('div');
+    loadingMoreEl.className = 'loading-more';
+    loadingMoreEl.textContent = '加载中...';
+    loadingMoreEl.style.display = 'none';
+
+    scrollSentinel = document.createElement('div');
+    scrollSentinel.className = 'scroll-sentinel';
+
+    APP.appendChild(loadingMoreEl);
+    APP.appendChild(scrollSentinel);
+
+    renderBatch();
+    if (scrollObserver) scrollObserver.observe(scrollSentinel);
+    window.addEventListener('load', syncGalleryHeights);
+  }).catch(function (err) {
+    APP.innerHTML = '<div class="no-data">数据加载失败: ' + err.message + '</div>';
+  });
+})();
+</script>
+</body>
+</html>
